@@ -141,3 +141,5 @@ h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin: 0; letter-spacing: -0.03em; }
   .intro { flex-direction: column; align-items: flex-start; gap: 18px; }
   .avatar { width: 112px; height: 112px; }
 }
+.rtw { display: inline-block; margin: 0 0 26px; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .95rem;
+  background: rgba(125, 211, 168, .14); color: #a8ebc8; border: 1px solid rgba(125, 211, 168, .35); }
