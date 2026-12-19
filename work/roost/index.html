@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roost: building and running a rental platform | Stuart Mukasa</title>
+  <meta name="description" content="Case study: Roost, a rental platform I built and run on my own, with an ASP.NET Core 8 API, PostgreSQL, an Angular website and an Android app." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mutebir2.github.io/work/roost/" />
+  <meta property="og:title" content="Roost: building and running a rental platform" />
+  <meta property="og:description" content="How I built and run Roost: architecture, safe sign-in, offline error reports and deployment." />
+  <meta property="og:image" content="https://mutebir2.github.io/img/og/roost.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="../../fonts/source-sans-3-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../styles.css?v=4" />
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="name" href="../../">Stuart Mukasa</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../#work">work</a></li>
+          <li><a href="../../#experience">experience</a></li>
+          <li><a href="../../#contact">contact</a></li>
+          <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="open">
+      <div class="wrap open-in">
+        <div class="open-text">
+          <h1>Roost: building and running a rental platform</h1>
+          <p class="meta"><span>Personal project</span><span>Full-stack product</span></p>
+          <p class="lede">Renting in Uganda often depends on brokers and listings people can't trust. I built Roost on
+            my own to help: a website where house-seekers find homes and apply, and an Android app where landlords
+            list houses, invite tenants, track rent and issue receipts. I also run it in production.</p>
+          <p class="tools-used">ASP.NET Core 8, Angular, PostgreSQL, Docker. Live at
+            <a href="https://roostio.net" rel="noopener">roostio.net</a></p>
+        </div>
+        <figure class="open-visual">
+          <div class="phones">
+            <img src="../../img/roost/app-properties.jpg" width="600" height="1298" alt="Roost landlord app, Properties screen: totals for total, listed and rented properties, a verified landlord notice, and a 3-bedroom house in Kyanja at UGX 1,300,000 a month marked Rented." />
+            <img src="../../img/roost/app-rent-overdue.jpg" width="600" height="1298" alt="Roost landlord app, Rent screen for one tenant: rent overdue by one day, with Record payment and WhatsApp Remind buttons, the security deposit, and the month-by-month list." />
+          </div>
+          <figcaption><span class="tag">Real screens from the Roost landlord app</span>, running with demo data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-problem">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-problem">The problem</h2>
+          <p>Renting in Uganda often depends on brokers, and on listings people cannot trust. Landlords also need a
+            simple way to find tenants, keep track of who has paid and give receipts, without paperwork.</p>
+        </div>
+        <figure class="viz-wide" style="margin-top:4.5rem">
+          <div class="phones">
+            <img src="../../img/roost/app-rent-paid.jpg" width="600" height="1298" alt="Roost landlord app, Rent screen after payments: up to date, next rent 1 Jan, deposit paid, and two payments with receipt numbers R-001307 and R-001306." />
+            <img src="../../img/roost/web-receipt.jpg" width="600" height="1200" alt="Roost rent receipt on the website: receipt number R-001307, amount received UGX 1,300,000, who paid, who received it, the property, the date, the method and the balance, with a Print or save as PDF button." />
+          </div>
+          <figcaption><span class="tag">Real screens with demo data.</span> Left: the landlord records a payment in
+            the app. Right: the numbered receipt the tenant opens from a link. The landlord's phone number is hidden.</figcaption>
+        </figure>
+        <div class="col" style="margin-top:4.5rem">
+          <h2 id="s-built">What I built</h2>
+          <p>Landlords use the Android app to list houses, invite tenants, track rent, send WhatsApp reminders and
+            issue numbered receipts. House-seekers use the website to find homes and apply.</p>
+          <p>A tenancy starts with an invite. The landlord creates it in the app and shares the link, and the tenant
+            opens it on the website, fills in their details and confirms. From then on the app shows each month as
+            paid, due or overdue.</p>
+          <p>Roost only records payments; the money goes straight from tenant to landlord. When the landlord records
+            a payment, Roost gives it a receipt number and a public receipt link to share. A reminder opens WhatsApp
+            on the landlord's phone with the message ready, and Roost records when it was sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-arch">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="panel tiers">
+            <p class="tier-label">Clients</p>
+            <div class="tier two" style="margin-top:.9rem">
+              <div class="box"><h4>Website</h4><p>Angular. House-seekers search, apply and accept invites. Landlords can manage applications.</p></div>
+              <div class="box"><h4>Landlord app</h4><p>Android, built with Ionic and Capacitor. Listings, tenants, rent and receipts.</p></div>
+            </div>
+            <div class="tier">
+              <div class="box"><h4>Caddy</h4><p>HTTPS for the website and the API, and passes on each visitor's address for rate limiting.</p></div>
+            </div>
+            <div class="tier">
+              <div class="box main"><h4>ASP.NET Core 8 API</h4><p>Controllers for sign-in, properties, applications, tenancies, rent and receipts. JWT sign-in, rate limiting and Serilog logging.</p></div>
+            </div>
+            <div class="tier four">
+              <div class="box"><h4>PostgreSQL</h4><p>Through Entity Framework Core.</p></div>
+              <div class="box"><h4>Datadog</h4><p>Logs from Serilog.</p></div>
+              <div class="box"><h4>Email</h4><p>Password reset codes, over SMTP.</p></div>
+              <div class="box"><h4>Cloudinary</h4><p>Listing photos.</p></div>
+            </div>
+            <p class="net">Main data: Landlord, Property, Tenancy, RentPayment. Tenant and Match (an application, with
+              messages). RefreshToken and PasswordResetCode store hashes only.</p>
+          </div>
+          <figcaption>Architecture, drawn from the code. One API and one database serve both clients.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-arch">Architecture</h2>
+          <p>One ASP.NET Core 8 API and one PostgreSQL database serve two clients: an Angular website and an Android
+            app built with Ionic and Capacitor. The code is split into three projects: the domain entities, the data
+            layer with Entity Framework Core, and the API with its controllers and services.</p>
+          <p>The data model follows the business. A <code>Landlord</code> owns <code>Property</code> records. A
+            house-seeker is a <code>Tenant</code>, and their application for a property is a <code>Match</code>, with
+            its own messages. A <code>Tenancy</code> links a property, its landlord and, once the invite is accepted,
+            the tenant, with the rent, deposit, due day and payment method. Each <code>RentPayment</code> carries its
+            receipt number and a token for the public receipt link.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-auth">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="pair">
+            <div class="panel window">
+              <div class="window-top"><strong>Staying signed in</strong><span>Refresh token rotation</span></div>
+              <div class="window-body">
+                <ol class="flow" style="grid-template-columns:1fr;gap:.6rem">
+                  <li><h4>Sign in</h4><p>The API returns an access token that lasts 8 hours and a refresh token. Only a SHA-256 hash of the refresh token is stored.</p></li>
+                  <li><h4>Access token expires</h4><p>A request comes back with 401.</p></li>
+                  <li><h4>Refresh once</h4><p>The app swaps the refresh token for a new pair. Requests that failed together wait for the same refresh.</p></li>
+                  <li><h4>Old token revoked</h4><p>The used refresh token stops working, so a stolen copy fails once the owner has used theirs.</p></li>
+                  <li><h4>Retry</h4><p>The original request runs again with the new token.</p></li>
+                </ol>
+                <p class="attach">Refresh refused: sign out. Offline or server down: stay signed in.</p>
+              </div>
+            </div>
+            <div class="panel window">
+              <div class="window-top"><strong>Forgot password</strong><span>Emailed code</span></div>
+              <div class="window-body">
+                <ol class="flow" style="grid-template-columns:1fr;gap:.6rem">
+                  <li><h4>Ask for a code</h4><p>Same answer whether or not the email has an account. At most one new code a minute.</p></li>
+                  <li><h4>6-digit code by email</h4><p>Only a hash is stored. It expires in 15 minutes, and only the newest code works.</p></li>
+                  <li><h4>Enter the code</h4><p>After 5 wrong tries the code stops working.</p></li>
+                  <li><h4>Set a new password</h4><p>Signs in on this device and signs out every other session.</p></li>
+                </ol>
+                <p class="attach">Rate limits per visitor: sign in 20 per 5 minutes, code requests 5 per 15 minutes.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption>Sign-in and password reset, drawn from the code.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-auth">Signing in safely</h2>
+          <p>Landlords shouldn't have to sign in every time they open the app, but a long-lived key on a phone is a
+            risk. Roost uses two tokens. The access token lasts 8 hours. The refresh token lasts 60 days, and every use
+            starts a new period, so an active landlord stays signed in.</p>
+          <p>The refresh token is 32 random bytes, and the database stores only its SHA-256 hash. Each time it is
+            used, the API revokes it and issues a new one. That is rotation: if someone copied an old token, it stops
+            working as soon as the owner's app uses its own. In the app, all requests that fail at the same moment
+            wait for one shared refresh, and the app signs out only when the server says the session is really over.
+            Being offline never signs anyone out.</p>
+          <p>Password reset sends a 6-digit code by email. The code is stored as a hash, expires after 15 minutes,
+            allows 5 wrong tries and works once. The API answers the same way whether or not an account exists, so
+            the form can't be used to find out who is registered. A successful reset signs out every other session.</p>
+          <p>Rate limits are counted per visitor, for example 20 sign-in attempts per 5 minutes. Caddy passes the
+            visitor's address in a header so that people don't share one limit. If that header holds a value the
+            limiter can't read, the API logs it and uses a readable address instead of failing the request.</p>
+          <figure class="code" style="margin-top:2.2rem">
+<pre><code>public async Task&lt;(Guid UserId, string Role, string NewToken)?&gt; RotateAsync(string rawToken)
+{
+    if (string.IsNullOrWhiteSpace(rawToken)) return null;
+
+    var hash = Hash(rawToken);
+    var now = DateTime.UtcNow;
+    var token = await _db.RefreshTokens.FirstOrDefaultAsync(t =&gt; t.TokenHash == hash);
+    if (token is null || token.RevokedAt is not null || token.ExpiresAt &lt;= now) return null;
+
+    token.RevokedAt = now;
+    await _db.SaveChangesAsync();
+
+    var replacement = await IssueAsync(token.UserId, token.Role);
+    return (token.UserId, token.Role, replacement);
+}
+
+private static string Hash(string raw) =&gt;
+    Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));</code></pre>
+            <figcaption><span class="tag">Real code from Roost</span> (C#). Using a refresh token revokes it and
+              issues a replacement. Unknown, used or expired tokens get nothing.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-offline">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-offline">Working on poor connections</h2>
+          <p>Phones lose their connection, and some errors, such as "Cannot reach Roost", happen exactly when the app
+            can't reach the server. If the app tried to report those errors straight away, the reports would be
+            lost.</p>
+          <p>So the app keeps its error reports on the phone first. Each report holds the message, the page, the app
+            version, the device and the time. The queue lives in local storage and keeps the latest 50. Two seconds
+            after the last error, the app sends up to 25 reports in one request. If that fails, they stay in the
+            queue, and the app tries again when the phone comes back online or the app returns to the screen.</p>
+          <p>The upload skips the app's own error handling, so a failed upload can never report itself in a loop. On
+            the server, the API accepts at most 25 entries and 64 KB per request, is rate limited, and writes each
+            report to the same log as the API's own errors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-deploy">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="panel tiers">
+            <div class="tier two">
+              <div class="box"><h4>GitHub</h4><p>I push to the main branch.</p></div>
+              <div class="box"><h4>Linux VPS</h4><p>Pulls with a read-only deploy key, then runs <span class="mono">docker compose up -d --build</span>.</p></div>
+            </div>
+            <div class="tier four">
+              <div class="box"><h4>caddy</h4><p>Ports 80 and 443. Gets and renews HTTPS certificates.</p></div>
+              <div class="box"><h4>web</h4><p>nginx serving the Angular build.</p></div>
+              <div class="box main"><h4>api</h4><p>Waits for the database, applies migrations, then starts.</p></div>
+              <div class="box"><h4>db</h4><p>PostgreSQL 16 with a health check. Data on a volume.</p></div>
+            </div>
+            <p class="net">Networks: <strong>proxy</strong> joins caddy, web and api. <strong>internal</strong> joins
+              api and db only, so the database is not exposed.</p>
+          </div>
+          <figcaption>Deployment, drawn from the Docker Compose file.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-deploy">Deployment</h2>
+          <p>Roost runs on a Linux VPS with Docker Compose. Four containers: Caddy, the website served by nginx, the
+            API and PostgreSQL. Caddy gets and renews the HTTPS certificates automatically for the website and the
+            API.</p>
+          <p>Deploys go through GitHub. I push to the main branch, the server pulls the code with a read-only deploy
+            key, and Docker Compose rebuilds and restarts what changed. Secrets live in an environment file on the
+            server, not in the repository.</p>
+
+          <h2 id="s-fixes" style="margin-top:4rem">Two problems I had to fix</h2>
+          <p>At first, the API started before the database could be reached. I added a
+            wait step to the API container's start-up: a small script tries the database port every two seconds and
+            only starts the API once it answers. Docker Compose also waits for the database's health check.</p>
+          <p>Then the API started, but the new database had no tables, because the migrations had never run on it.
+            Now the API applies any pending Entity Framework migrations every time it starts, before it serves a
+            single request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-watch">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-watch">Watching it in production</h2>
+          <p>The API logs with Serilog. In production the logs go to Datadog, to daily log files kept for 30 days, and
+            to the console. Each request is logged with its method, path, status and duration. Server errors are
+            logged as errors and client errors as warnings, so the noisy parts are easy to filter out.</p>
+          <p>Because the app's error reports land in the same place, a problem on a tester's phone and the API
+            request behind it can be read side by side.</p>
+
+          <h2 id="s-now" style="margin-top:4rem">Where it is now</h2>
+          <p>Roost is live at <a href="https://roostio.net" rel="noopener">roostio.net</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band more" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">More case studies</h2>
+        <div class="more-grid">
+          <a href="../failed-operations/"><img src="../../img/cases/failed-operations.png" width="1000" height="625" alt="" /><span>Catching failed operations before customers report them</span></a>
+          <a href="../device-diagnostics/"><img src="../../img/cases/device-diagnostics.png" width="1000" height="625" alt="" /><span>One click to find out why a device is stuck</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Stuart Mukasa</span>
+      <ul>
+        <li><a href="mailto:mutebir2@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        <li><a class="back-top" href="#top">back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

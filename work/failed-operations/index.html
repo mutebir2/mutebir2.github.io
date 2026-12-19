@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catching failed operations before customers report them | Stuart Mukasa</title>
+  <meta name="description" content="Case study: a daily n8n workflow that counts failed operations through the Datadog API, adds examples and a short summary, and opens an assigned Jira ticket." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mutebir2.github.io/work/failed-operations/" />
+  <meta property="og:title" content="Catching failed operations before customers report them" />
+  <meta property="og:description" content="A daily workflow that finds failed operations in the logs and turns them into an assigned ticket." />
+  <meta property="og:image" content="https://mutebir2.github.io/img/og/failed-operations.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="../../fonts/source-sans-3-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../styles.css?v=4" />
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="name" href="../../">Stuart Mukasa</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../#work">work</a></li>
+          <li><a href="../../#experience">experience</a></li>
+          <li><a href="../../#contact">contact</a></li>
+          <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="open">
+      <div class="wrap open-in">
+        <div class="open-text">
+          <h1>Catching failed operations before customers report them</h1>
+          <p class="meta"><span>Cubic3</span><span>Monitoring and automation</span></p>
+          <p class="lede">Failures were often noticed too late, after someone searched the logs by hand. I built a
+            workflow that checks the production logs every weekday morning, counts what failed, and opens a ticket
+            with examples, a short summary and the right person assigned.</p>
+          <p class="tools-used">n8n, Datadog API, Jira API, AI</p>
+        </div>
+        <figure class="open-visual">
+          <div class="panel window">
+            <div class="window-top"><strong>Example ticket</strong><span>Created Monday 07:00</span></div>
+            <div class="window-body">
+              <h3>3 operations failed in the last 72 hours</h3>
+              <dl class="fields">
+                <div><dt>Assignee</dt><dd>Next on the rota</dd></div>
+                <div><dt>Source</dt><dd>Daily check</dd></div>
+                <div><dt>Window</dt><dd>72 hours</dd></div>
+              </dl>
+              <p><strong>Summary.</strong> Profile downloads failed most often, mainly with timeouts. SIM activations
+                and plan changes failed in smaller numbers.</p>
+              <table class="data" style="margin-top:1rem">
+                <caption class="sr-only">Failure counts with one example each</caption>
+                <thead><tr><th scope="col">Operation</th><th scope="col" class="num">Failures</th><th scope="col">Example</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Profile download</th><td class="num" data-label="Failures">14</td><td data-label="Example">download timed out after 30s</td></tr>
+                  <tr><th scope="row">SIM activation</th><td class="num" data-label="Failures">5</td><td data-label="Example">activation rejected: invalid state</td></tr>
+                  <tr><th scope="row">Plan change</th><td class="num" data-label="Failures">2</td><td data-label="Example">plan not found for request</td></tr>
+                  <tr><th scope="row">Known issue: registration warning</th><td class="num" data-label="Failures">6</td><td data-label="Example">count only</td></tr>
+                </tbody>
+              </table>
+              <p class="attach">Attached: affected-devices.csv</p>
+            </div>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> The kind of ticket the workflow opens:
+            counts, one example per failure, a short summary and an assignee.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-problem">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-problem">The problem</h2>
+          <p>Our platform runs operations across several services, and some of them fail. Those failures were often
+            noticed too late. To find them, someone had to search the
+            logs by hand, service by service.</p>
+          <p>I wanted the failures to come to us: every weekday morning, a ticket that says what failed, how often,
+            and what it looked like in the logs.</p>
+
+          <h2 id="s-learning" style="margin-top:4rem">Learning what failure looks like</h2>
+          <p>Before automating anything, I traced each operation through the production logs. The documentation and
+            the logs sometimes disagreed, so I treated the logs as the truth.</p>
+          <p>That showed me three traps. Some failures were logged as warnings, not errors. Some were logged twice,
+            which would double the count. And some error codes were expected, part of normal behaviour, so counting them
+            would raise false alarms.</p>
+          <p>For each kind of failure I chose one reliable log message to count, and I excluded the expected codes.
+            That gave me a list of 23 log searches that I could trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-how">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <ol class="flow">
+            <li class="panel"><h3>Schedule</h3><p>Runs on weekdays at 07:00.</p></li>
+            <li class="panel"><h3>Load settings</h3><p>Reads its settings and the list of 23 log searches.</p></li>
+            <li class="panel"><h3>Count failures</h3><p>Counts the matches for each search through the Datadog API.</p></li>
+            <li class="panel"><h3>Keep what failed</h3><p>Joins the counts and keeps only operations that failed.</p></li>
+            <li class="panel"><h3>Fetch examples</h3><p>Gets three example logs for each failed operation.</p></li>
+            <li class="panel optional"><h3>Summarise</h3><p>A language model writes a short summary. Optional: if it fails, the run carries on.</p></li>
+            <li class="panel"><h3>Build the ticket</h3><p>Counts, examples and summary. Known issues appear as counts only.</p></li>
+            <li class="panel"><h3>Create and assign</h3><p>Creates the ticket in Jira through the REST API and assigns the next person on the rota.</p></li>
+          </ol>
+          <figcaption><span class="tag">Recreated with example data.</span> The workflow, step by step. The dashed
+            step is optional.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-how">How it works</h2>
+          <p>The workflow runs in n8n. On weekdays at 07:00 it loads its settings and the list of 23 log searches. For
+            each search it asks the Datadog API how many matching logs there were in the time window.</p>
+          <p>It then joins the counts into one list and keeps only the operations that actually failed. For each of
+            those it fetches three example logs, so whoever picks up the ticket can see real messages without opening
+            Datadog first.</p>
+          <p>A language model reads the counts and examples and writes a short summary. The workflow builds the
+            ticket, creates it in Jira through the REST API, and assigns it to the next person on the support rota.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-limits">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="panel calls">
+            <ol class="calls-track" aria-label="Ten API calls spaced six seconds apart">
+              <li><span class="t">0s</span><span class="dot"></span><span class="what">Search 1</span></li>
+              <li><span class="t">6s</span><span class="dot"></span><span class="what">Search 2</span></li>
+              <li><span class="t">12s</span><span class="dot"></span><span class="what">Search 3</span></li>
+              <li class="fail"><span class="t">18s</span><span class="dot"></span><span class="what">Search 4: 429</span></li>
+              <li><span class="t">24s</span><span class="dot"></span><span class="what">Search 4 retried</span></li>
+              <li><span class="t">30s</span><span class="dot"></span><span class="what">Search 5</span></li>
+              <li><span class="t">36s</span><span class="dot"></span><span class="what">Search 6</span></li>
+              <li><span class="t">42s</span><span class="dot"></span><span class="what">Search 7</span></li>
+              <li><span class="t">48s</span><span class="dot"></span><span class="what">Search 8</span></li>
+              <li><span class="t">54s</span><span class="dot"></span><span class="what">Search 9</span></li>
+            </ol>
+            <span class="window-mark" aria-hidden="true"></span>
+            <p class="calls-legend"><span>Limit: 2 requests in any 10 seconds<span class="desk-only"> (dashed box)</span></span><span>Calls start 6 seconds apart</span><span>A 429 is retried after a wait</span></p>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> One minute of the counting step. Spacing
+            the calls keeps every 10-second window under the limit.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-limits">Working within limits</h2>
+          <p>The log API allowed two requests every 10 seconds. With 23 searches, firing them all at once would fail
+            straight away. So the calls run one at a time, six seconds apart, and a call that is refused with a 429 is
+            retried after a wait.</p>
+          <p>I also cut the number of calls. Examples are fetched only for operations that failed, not for all 23
+            searches. And because the check only runs on weekdays, Monday's run looks back 72 hours instead of
+            24, so nothing from Saturday or Sunday is missed.</p>
+          <figure class="code" style="margin-top:2.2rem">
+<pre><code><span class="c">// Simplified example: count failures for each search,
+// one call every 6 seconds, retrying when the API says 429.</span>
+const GAP_MS = 6000;
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+async function countAll(searches, countLogs) {
+  <span class="c">// Monday covers the weekend.</span>
+  const hours = new Date().getDay() === 1 ? 72 : 24;
+  const results = [];
+  for (const search of searches) {
+    const count = await withRetry(() =&gt; countLogs(search.query, hours));
+    results.push({ name: search.name, count });
+    await sleep(GAP_MS);
+  }
+  return results.filter((r) =&gt; r.count &gt; 0);
+}
+
+async function withRetry(call, attempts = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      return await call();
+    } catch (err) {
+      if (err.status !== 429 || i === attempts) throw err;
+      await sleep(GAP_MS * i);
+    }
+  }
+}</code></pre>
+            <figcaption><span class="tag">Simplified example.</span> The rate-limited loop with retries, in JavaScript.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-safe">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-safe">Making it safe to rely on</h2>
+          <p>A daily check is only useful if it runs every day. The AI summary is the part most likely to fail, so I
+            made it optional. If the language model doesn't answer, the ticket is still created with the counts and
+            the examples. The team loses a summary, not the whole report.</p>
+          <p>Known issues stay in the ticket, but only as counts. That keeps the ticket short, so the new failures
+            stand out, while still showing if a known issue suddenly gets worse.</p>
+
+          <h2 id="s-devices" style="margin-top:4rem">Finding the affected devices</h2>
+          <p>In a second region, searching by phrase missed records. In those logs, words were joined together, so
+            the phrase never matched.</p>
+          <p>I changed the approach. Instead of searching for a phrase, the workflow collects all the logs for each
+            transaction from four services, then pulls out the device ID and the brand with regular expressions. The
+            ticket then carries a CSV of the affected devices, so the next step can start straight away.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-audiences">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="pair">
+            <div class="panel window">
+              <div class="window-top"><strong>What the customer sees</strong><span>Description</span></div>
+              <div class="window-body">
+                <p>Some devices could not finish a profile download in the last 72 hours. We are looking into it and
+                  will update this ticket.</p>
+                <p>A list of the affected devices is attached.</p>
+              </div>
+            </div>
+            <div class="panel window">
+              <div class="window-top"><strong>What the team sees</strong><span>Internal comment</span></div>
+              <div class="window-body">
+                <p class="small">Profile download: 14 failures. Search: service-b, "download failed".</p>
+                <div class="log mono" style="margin-top:.7rem">05:41:12 INFO service-b
+download failed: timeout after 30s</div>
+                <div class="log mono">06:02:47 INFO service-b
+download failed: timeout after 30s</div>
+                <div class="log mono">06:15:03 WARN service-b
+download failed: retry limit reached</div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> One ticket, two audiences: a short plain
+            description for the customer, and logs for the team in an internal comment.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-audiences">Two audiences</h2>
+          <p>The ticket is read by two kinds of people. The customer needs to know what is affected and that someone is
+            on it. The engineer needs the search, the counts and the raw logs.</p>
+          <p>So the ticket keeps them apart. The customer sees a short, plain description. The logs and technical
+            detail go into an internal comment that only the team can see.</p>
+
+          <h2 id="s-now" style="margin-top:4rem">Where it is now</h2>
+          <p>The workflow is live and has been extended to more regions. It is supported by dashboards I built in
+            Datadog.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey more" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">More case studies</h2>
+        <div class="more-grid">
+          <a href="../device-diagnostics/"><img src="../../img/cases/device-diagnostics.png" width="1000" height="625" alt="" /><span>One click to find out why a device is stuck</span></a>
+          <a href="../roost/"><img src="../../img/cases/roost.png" width="1000" height="625" alt="" /><span>Roost: building and running a rental platform</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Stuart Mukasa</span>
+      <ul>
+        <li><a href="mailto:mutebir2@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        <li><a class="back-top" href="#top">back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

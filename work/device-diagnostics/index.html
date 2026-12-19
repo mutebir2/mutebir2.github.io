@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One click to find out why a device is stuck | Stuart Mukasa</title>
+  <meta name="description" content="Case study: a ToolJet tool that answers three questions for a list of stuck devices, using Cosmos DB, a REST API and the logs, in one click." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mutebir2.github.io/work/device-diagnostics/" />
+  <meta property="og:title" content="One click to find out why a device is stuck" />
+  <meta property="og:description" content="A support tool that checks a list of stuck devices against their records, network sessions and logs in one click." />
+  <meta property="og:image" content="https://mutebir2.github.io/img/og/device-diagnostics.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="../../fonts/source-sans-3-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../styles.css?v=4" />
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="name" href="../../">Stuart Mukasa</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../../#work">work</a></li>
+          <li><a href="../../#experience">experience</a></li>
+          <li><a href="../../#contact">contact</a></li>
+          <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="open">
+      <div class="wrap open-in">
+        <div class="open-text">
+          <h1>One click to find out why a device is stuck</h1>
+          <p class="meta"><span>Cubic3</span><span>Support tooling</span></p>
+          <p class="lede">When a device was stuck in a queue, finding out why meant checking several systems by hand,
+            one device at a time. I built a tool where you paste a list of device IDs, click one button, and get the
+            answer for every device in one table.</p>
+          <p class="tools-used">ToolJet, JavaScript, Cosmos DB, REST APIs, Datadog</p>
+        </div>
+        <figure class="open-visual">
+          <div class="panel window">
+            <div class="window-top"><strong>Stuck device check</strong><span>Input</span></div>
+            <div class="window-body">
+              <span class="label" style="margin-top:0">Device IDs, one per line</span>
+              <div class="input-box mono">EX-10482<br />EX-10517<br />EX-10533<br />EX-10561<br />EX-10590</div>
+              <span class="btn-mock">Check devices</span>
+              <p class="attach">Up to 50 devices per run. Each device needs about three log calls.</p>
+            </div>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> The input screen: paste the IDs, click
+            once. The warning under the button explains the limit.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-problem">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <ol class="flow three">
+            <li class="panel"><h3>Where was it meant to be used?</h3><p>Read the device record from Cosmos DB: its target country and its queue state.</p></li>
+            <li class="panel"><h3>Where was it last seen?</h3><p>Take the SIM ID from the starter profile, ask a REST API for the last network session, and turn its mobile country code into a country.</p></li>
+            <li class="panel"><h3>What was the last error?</h3><p>Search the logs for the last relevant failure, with the right ID and the right profiles.</p></li>
+          </ol>
+          <p class="panel flow-note">Result for each device: is it outside its target market, and what was the last
+            error?</p>
+          <figcaption><span class="tag">Recreated with example data.</span> The three questions the tool is built
+            around, and where each answer comes from.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-problem">The problem</h2>
+          <p>Devices sometimes got stuck in a queue. To find the reason, someone had to look up the device in one
+            system, check its network activity in another and then search the logs, by hand, for one device at a
+            time.</p>
+
+          <h2 id="s-questions" style="margin-top:4rem">The three questions</h2>
+          <p>Each investigation came down to three questions. Where was the device meant to be used? Where was it
+            last seen? And what was the last error?</p>
+          <p>I built the tool around those three answers. Comparing the first two shows whether a device is outside
+            its target market. The third shows what went wrong.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-how">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-how">How it works</h2>
+          <p>The user pastes a list of device IDs and clicks one button. For each ID, the tool reads the device record
+            from Cosmos DB, including its target country and queue state.</p>
+          <p>It takes the SIM ID from the device's starter profile and calls a REST API for the last network session.
+            The session carries a mobile country code, which the tool converts to a country and compares with the
+            target. Then it searches the logs for the last relevant error.</p>
+
+          <h2 id="s-duplicates" style="margin-top:4rem">Duplicate records</h2>
+          <p>Early on, the database sometimes returned two records for one device: an older, incomplete one and a
+            newer, full one.</p>
+          <p>I compared the versions and the timestamps of the two records to understand which one to trust, so
+            the tool works from the right record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-error">
+      <div class="wrap">
+        <figure class="viz-wide" style="width:min(760px,100%)">
+          <div class="panel window">
+            <div class="window-top"><strong>EX-10517: last error</strong><span>Full text</span></div>
+            <div class="window-body">
+              <dl class="fields">
+                <div><dt>Time</dt><dd>Mon 09:14:22</dd></div>
+                <div><dt>Level</dt><dd>INFO</dd></div>
+                <div><dt>Service</dt><dd>service-c</dd></div>
+                <div><dt>Field read</dt><dd>message</dd></div>
+                <div><dt>Fallback field</dt><dd>detail</dd></div>
+                <div><dt>Searched with</dt><dd>other profiles</dd></div>
+              </dl>
+              <div class="log mono" style="white-space:pre-wrap">Profile download failed for subscription EX-SUB-7731: the visited network is not allowed for this profile. The request will not be retried.</div>
+            </div>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> The full error view. Note the level:
+            the failure was logged as information, not as an error.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-error">The error that wasn't an error</h2>
+          <p>My first log search returned nothing useful. I had filtered by error level, which seemed obvious. But
+            the failures were logged as information, not as errors, and under a different ID from the one the user
+            pastes into the tool.</p>
+          <p>So I removed the level filter, searched for the failure text itself, and took the right ID from the
+            device record before searching.</p>
+
+          <h2 id="s-sim" style="margin-top:4rem">Choosing the right SIM</h2>
+          <p>A device has more than one profile. The starter profile is the right one for finding the last network
+            session, but the wrong one for finding download failures. For the error search, the tool uses the device's
+            other profiles instead.</p>
+
+          <h2 id="s-message" style="margin-top:4rem">Reading the message</h2>
+          <p>At first I pulled the error text out of the log message itself. I moved to reading the structured log
+            fields instead, with a fallback to a second field when the main one is empty.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey" aria-labelledby="s-api">
+      <div class="wrap">
+        <div class="col">
+          <h2 id="s-api">Protecting a shared API</h2>
+          <p>The log API is shared with other teams and tools, and each device needs about three log calls. A long
+            list of devices could use up a limit that other people depend on.</p>
+          <p>So a run is limited to 50 devices. The calls are spaced out with delays, failed calls are retried, and
+            the screen warns the user about the limit before they start.</p>
+          <figure class="code" style="margin-top:2.2rem">
+<pre><code><span class="c">// Simplified example: check each device in turn,
+// and keep going when data is missing.</span>
+async function checkDevices(ids, api) {
+  const rows = [];
+  for (const id of ids.slice(0, 50)) {
+    const row = { id, target: '-', lastSeen: '-', outside: null, error: '-' };
+    try {
+      const device = await api.getDevice(id);
+      if (!device) {
+        rows.push({ ...row, error: 'Device not found' });
+        continue;
+      }
+      row.target = device.targetCountry ?? 'Unknown';
+
+      const simId = device.starterProfile?.simId;
+      const session = simId ? await api.lastSession(simId) : null;
+      if (session) {
+        row.lastSeen = countryFromMcc(session.mcc) ?? `MCC ${session.mcc}`;
+        row.outside = row.lastSeen !== row.target;
+      } else {
+        row.lastSeen = 'No session found';
+      }
+
+      row.error = (await api.lastError(device)) ?? 'No recent error';
+    } catch (err) {
+      row.error = `Check failed: ${err.message}`;
+    }
+    rows.push(row);
+    await sleep(1500); <span class="c">// be gentle with the shared log API</span>
+  }
+  return rows;
+}</code></pre>
+            <figcaption><span class="tag">Simplified example.</span> One device at a time. A missing record, profile or
+              session gives a clear note in the row instead of stopping the run.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="s-results">
+      <div class="wrap">
+        <figure class="viz-wide">
+          <div class="panel window">
+            <div class="window-top"><strong>Stuck device check</strong><span>Results: 5 devices</span></div>
+            <div class="window-body" style="padding:0">
+              <table class="data">
+                <caption class="sr-only">Results for five example devices</caption>
+                <thead><tr><th scope="col">Device</th><th scope="col">Target</th><th scope="col">Last seen</th><th scope="col">Outside target</th><th scope="col">Last error</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" class="mono">EX-10482</th><td data-label="Target">Germany</td><td data-label="Last seen">Germany (262)</td><td data-label="Outside target">No</td><td data-label="Last error">No recent error</td></tr>
+                  <tr><th scope="row" class="mono">EX-10517</th><td data-label="Target">Ireland</td><td data-label="Last seen">Spain (214)</td><td data-label="Outside target" class="yes">Yes</td><td data-label="Last error">Profile download failed for subscription... <span class="more">Show full</span></td></tr>
+                  <tr><th scope="row" class="mono">EX-10533</th><td data-label="Target">France</td><td data-label="Last seen">No session found</td><td data-label="Outside target">Unknown</td><td data-label="Last error">Device not found on network... <span class="more">Show full</span></td></tr>
+                  <tr><th scope="row" class="mono">EX-10561</th><td data-label="Target">Italy</td><td data-label="Last seen">France (208)</td><td data-label="Outside target" class="yes">Yes</td><td data-label="Last error">Download failed: timeout waiting... <span class="more">Show full</span></td></tr>
+                  <tr><th scope="row" class="mono">EX-10590</th><td data-label="Target">Spain</td><td data-label="Last seen">Spain (214)</td><td data-label="Outside target">No</td><td data-label="Last error">Profile already installed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figcaption><span class="tag">Recreated with example data.</span> The result screen. Devices outside their
+            target market stand out, and long errors are shortened with the full text one click away. The number in
+            brackets is the mobile country code.</figcaption>
+        </figure>
+        <div class="col">
+          <h2 id="s-results">The result screen</h2>
+          <p>Everything ends in one table, one row per device. The column that matters most is the one that shows
+            whether a device is outside its target market, so those rows stand out.</p>
+          <p>Error messages can be long, so the table shortens them. Clicking one opens the full text, with the
+            fields it came from.</p>
+
+          <h2 id="s-now" style="margin-top:4rem">Where it is now</h2>
+          <p>The full flow runs end to end: paste the IDs, click once, and read the answers for every device in one
+            table.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band grey more" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">More case studies</h2>
+        <div class="more-grid">
+          <a href="../failed-operations/"><img src="../../img/cases/failed-operations.png" width="1000" height="625" alt="" /><span>Catching failed operations before customers report them</span></a>
+          <a href="../roost/"><img src="../../img/cases/roost.png" width="1000" height="625" alt="" /><span>Roost: building and running a rental platform</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Stuart Mukasa</span>
+      <ul>
+        <li><a href="mailto:mutebir2@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/mutebir2" rel="noopener">GitHub</a></li>
+        <li><a class="back-top" href="#top">back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
