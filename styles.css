@@ -84,7 +84,8 @@ a:hover { text-decoration-thickness: 2px; }
 .open .facts { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; }
 .open .facts p + p { margin-top: .2rem; }
 .open-visual { min-width: 0; }
-.portrait { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; margin-inline: auto; padding: 6px; background: #fff; border: 1px solid #d6d6d6; }
+.open-visual.photo-col { align-self: start; padding-top: .35rem; }
+.portrait { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; margin-left: auto; margin-right: 0; padding: 6px; background: #fff; border: 1px solid #d6d6d6; }
 
 /* ---------- Bands ---------- */
 .band { padding: 6.5rem 0; }
