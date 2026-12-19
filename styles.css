@@ -79,11 +79,12 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--muted); font-size: 1.125rem;
 }
 .open .lede { margin-top: 1.8rem; font-size: 1.1875rem; line-height: 1.65; }
+.open .lede + .lede { margin-top: 1rem; }
 .open .tools-used { margin-top: 1.4rem; font-size: 1rem; color: var(--muted); font-weight: 400; }
 .open .facts { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; }
 .open .facts p + p { margin-top: .2rem; }
 .open-visual { min-width: 0; }
-.portrait { width: 100%; max-width: 420px; margin-left: auto; aspect-ratio: 1; object-fit: cover; }
+.portrait { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; margin-inline: auto; padding: 6px; background: #fff; border: 1px solid #d6d6d6; }
 
 /* ---------- Bands ---------- */
 .band { padding: 6.5rem 0; }
@@ -247,7 +248,7 @@ figcaption .tag { color: var(--ink); }
 @media (max-width: 1000px) {
   .open-in { grid-template-columns: 1fr; gap: 3.5rem; padding: 4.5rem 0; }
   .open-in > .open-text { max-width: var(--col); }
-  .portrait { margin-left: 0; max-width: 360px; }
+  .portrait { margin-left: 0; width: 240px; height: 240px; }
   .flow, .flow.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .work-row { grid-template-columns: 1fr; gap: 2rem; }
@@ -264,7 +265,7 @@ figcaption .tag { color: var(--ink); }
   .open-in { padding: 3rem 0 3.5rem; gap: 2.75rem; }
   .open h1 { font-size: 2.35rem; }
   .open .lede { font-size: 1.125rem; }
-  .portrait { max-width: 100%; }
+  .portrait { width: 200px; height: 200px; }
   .band { padding: 4rem 0; }
   .band .viz-wide + .col, .band .col + .viz-wide { margin-top: 3rem; }
   .col h2 { font-size: 1.85rem; }
