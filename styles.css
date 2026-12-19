@@ -131,15 +131,12 @@ h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin: 0; letter-spacing: -0.03em; }
 .footer { padding: 26px 0; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--line); }
 .muted { color: var(--muted); }
 
-/* profile photo */
-.mark { object-fit: cover; border-radius: 50%; }
-.intro { display: flex; align-items: center; gap: 26px; margin-bottom: 22px; }
-.intro .role { margin-bottom: 0; }
-.avatar { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex: none;
-  border: 4px solid var(--amber); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-@media (max-width: 560px) {
-  .intro { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .avatar { width: 112px; height: 112px; }
-}
+/* header photo + headline */
+.mark { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 2px solid var(--amber); background: none; }
+.role { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 24px; }
+.role-tag { display: inline-block; padding: 8px 16px; border-radius: 12px; font-size: clamp(1.05rem, 2.1vw, 1.3rem);
+  font-weight: 800; color: #fff; background: rgba(245, 165, 36, .16); border: 1.5px solid rgba(245, 165, 36, .55); }
+.amp { color: var(--amber); font-weight: 800; font-size: 1.3rem; }
+
 .rtw { display: inline-block; margin: 0 0 26px; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .95rem;
   background: rgba(125, 211, 168, .14); color: #a8ebc8; border: 1px solid rgba(125, 211, 168, .35); }
