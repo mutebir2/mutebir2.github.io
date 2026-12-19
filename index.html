@@ -12,178 +12,187 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Stuart Mukasa | Technical Support Engineer" />
   <meta name="twitter:description" content="Technical support engineer who can read the code, find the cause and build the fix." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316181b'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314212e'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ESM%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" href="fonts/source-sans-3-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-head">
-    <div class="wrap head-row">
-      <a class="home" href="#top">Stuart Mukasa</a>
-      <nav aria-label="Sections">
-        <ul>
-          <li><a href="#help">What I can help with</a></li>
-          <li><a href="#work">Selected work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
+  <div class="layout">
+    <!-- Sidebar: identity, contact, navigation -->
+    <aside class="side" aria-label="Profile">
+      <div class="side-inner">
+        <img class="avatar" src="photo.jpg" width="360" height="360" alt="Portrait of Stuart Mukasa" />
+        <p class="name">Stuart Mukasa</p>
+        <p class="role">Technical Support Engineer</p>
+        <p class="where">Dublin, full right to work in Ireland</p>
+
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:mutebir2@gmail.com">mutebir2@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">linkedin.com/in/stuartmukasa</a></li>
+          <li><span>GitHub</span><a href="https://github.com/mutebir2" rel="noopener">github.com/mutebir2</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
 
-  <main id="main">
+        <nav class="side-nav" aria-label="Sections">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#help">What I can help with</a></li>
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
 
-    <!-- 1. Intro -->
-    <section class="intro wrap" id="top" aria-labelledby="headline">
-      <div class="intro-text">
-        <p class="who">Stuart Mukasa, Technical Support Engineer</p>
+    <main id="main" class="content">
+
+      <!-- About -->
+      <section class="panel intro" id="about" aria-labelledby="headline">
         <h1 id="headline">Technical support engineer who can read the code, find the cause and build the fix.</h1>
         <p class="lede">I work on the problems that get past the first lines of support. I trace them through logs,
           databases, APIs and code, explain them clearly, and build tools so they're easier to fix next time. I've done
           this for connected devices, business software, banking and payments.</p>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Dublin, full right to work in Ireland</dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:mutebir2@gmail.com">mutebir2@gmail.com</a></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">linkedin.com/in/stuartmukasa</a></dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/mutebir2" rel="noopener">github.com/mutebir2</a></dd></div>
-        </dl>
-      </div>
-      <img class="portrait" src="photo.jpg" width="360" height="360" alt="Portrait of Stuart Mukasa" />
-    </section>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:mutebir2@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/mutebir2" rel="noopener">GitHub</a>
+        </div>
+      </section>
 
-    <!-- 2. What I can help with -->
-    <section class="block" id="help" aria-labelledby="help-title">
-      <div class="wrap split">
-        <h2 id="help-title"><span class="num">1</span> What I can help with</h2>
-        <dl class="evidence">
-          <div>
-            <dt>Production and application support</dt>
-            <dd>At Cubic3 I'm an L3 escalation point on the production incident rota. Before that I supported internet,
-              mobile and USSD banking in production at Stanbic Bank.</dd>
+      <!-- What I can help with -->
+      <section class="section" id="help" aria-labelledby="help-title">
+        <h2 id="help-title">What I can help with</h2>
+        <div class="panel help-grid">
+          <div class="help-item">
+            <h3>Production and application support</h3>
+            <p>At Cubic3 I'm an L3 escalation point on the production incident rota. Before that I supported internet,
+              mobile and USSD banking in production at Stanbic Bank.</p>
           </div>
-          <div>
-            <dt>API and integration support</dt>
-            <dd>I supported third-party banking and payment API integrations at Stanbic Bank and Tropical Bank, trace
-              faults through REST APIs and SQL at Cubic3, and built and run the REST API behind Roost.</dd>
+          <div class="help-item">
+            <h3>API and integration support</h3>
+            <p>I supported third-party banking and payment API integrations at Stanbic Bank and Tropical Bank, trace
+              faults through REST APIs and SQL at Cubic3, and built and run the REST API behind Roost.</p>
           </div>
-          <div>
-            <dt>Support tools and automation</dt>
-            <dd>At Cubic3 I built guided tools, dashboards and alerts so L1 and L2 teams can diagnose and fix common
-              issues without writing queries by hand.</dd>
+          <div class="help-item">
+            <h3>Support tools and automation</h3>
+            <p>At Cubic3 I built guided tools, dashboards and alerts so L1 and L2 teams can diagnose and fix common
+              issues without writing queries by hand.</p>
           </div>
-        </dl>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 3. Selected work -->
-    <section class="block" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <h2 id="work-title"><span class="num">2</span> Selected work</h2>
+      <!-- Selected work -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
 
-        <article class="case">
-          <header class="case-head">
-            <h3>Roost</h3>
-            <p class="case-meta">Personal project, live at <a href="https://roostio.net" rel="noopener">roostio.net</a></p>
+        <article class="panel project">
+          <header class="project-head">
+            <div>
+              <h3>Roost</h3>
+              <p class="project-sub">Rental management for landlords in Uganda. Personal project.</p>
+            </div>
+            <a class="btn btn-small" href="https://roostio.net" rel="noopener">Visit roostio.net</a>
           </header>
-          <dl class="report">
-            <div>
-              <dt>Problem</dt>
-              <dd>Landlords in Uganda need a simple way to find tenants, keep track of who has paid and give receipts,
-                without paperwork.</dd>
+          <div class="project-body">
+            <div class="pb">
+              <h4>Problem</h4>
+              <p>Landlords in Uganda need a simple way to find tenants, keep track of who has paid and give receipts,
+                without paperwork.</p>
+              <h4>Result</h4>
+              <p class="result">Live at roostio.net. Landlords list houses, invite tenants, record rent, and send
+                WhatsApp reminders and numbered receipts.</p>
             </div>
-            <div>
-              <dt>What I did</dt>
-              <dd>
-                <p>I designed, built and run the whole product on my own:</p>
-                <ul>
-                  <li>an ASP.NET Core API with Entity Framework and PostgreSQL</li>
-                  <li>an Angular website where house-seekers find homes and apply</li>
-                  <li>an Android app for landlords, built with Ionic and Capacitor</li>
-                  <li>sign-in with rotating refresh tokens, email password reset and rate limiting</li>
-                  <li>central logging with Serilog and Datadog, and app error reporting with an offline queue</li>
-                  <li>deployment with Docker Compose and Caddy on a Linux server, with automatic HTTPS and deploys from GitHub</li>
-                </ul>
-              </dd>
+            <div class="pb">
+              <h4>What I did</h4>
+              <p>I designed, built and run the whole product on my own:</p>
+              <ul>
+                <li>an ASP.NET Core API with Entity Framework and PostgreSQL</li>
+                <li>an Angular website where house-seekers find homes and apply</li>
+                <li>an Android app for landlords, built with Ionic and Capacitor</li>
+                <li>sign-in with rotating refresh tokens, email password reset and rate limiting</li>
+                <li>central logging with Serilog and Datadog, and app error reporting with an offline queue</li>
+                <li>deployment with Docker Compose and Caddy on a Linux server, with automatic HTTPS and deploys from GitHub</li>
+              </ul>
             </div>
-            <div>
-              <dt>Result</dt>
-              <dd>Live at roostio.net. Landlords list houses, invite tenants, record rent, and send WhatsApp reminders
-                and numbered receipts.</dd>
-            </div>
-          </dl>
+          </div>
+          <p class="stack"><strong>Stack:</strong> C#, ASP.NET Core, PostgreSQL, Angular, Ionic, Capacitor, Docker, Caddy, Serilog, Datadog</p>
         </article>
 
-        <article class="case">
-          <header class="case-head">
-            <h3>Support tools for a connected-car platform</h3>
-            <p class="case-meta">Cubic3, Dublin</p>
+        <article class="panel project">
+          <header class="project-head">
+            <div>
+              <h3>Support tools for a connected-car platform</h3>
+              <p class="project-sub">Cubic3, Dublin</p>
+            </div>
           </header>
-          <dl class="report">
-            <div>
-              <dt>Problem</dt>
-              <dd>Finding out why a connected-car device or SIM was misbehaving meant slow, manual investigation across
-                several databases and logs, with hand-written queries.</dd>
+          <div class="project-body single">
+            <div class="pb">
+              <h4>Problem</h4>
+              <p>Finding out why a connected-car device or SIM was misbehaving meant slow, manual investigation across
+                several databases and logs, with hand-written queries.</p>
+              <h4>What I did</h4>
+              <p>I built guided tools in ToolJet over Cosmos DB, Datadog and KQL, plus C# and monitoring work:</p>
             </div>
-            <div>
-              <dt>What I did</dt>
-              <dd>
-                <p>I built guided tools in ToolJet over Cosmos DB, Datadog and KQL, plus C# and monitoring work:</p>
-                <table class="tools">
-                  <caption class="sr-only">Tools I built at Cubic3, what each does and who it helps</caption>
-                  <thead>
-                    <tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Who it helps</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Queued-device diagnostics</th><td>Shows why a device is stuck, in one guided check</td><td>L1 and L2 support</td></tr>
-                    <tr><th scope="row">SIM status reset</th><td>Resets a SIM's status and escalates automatically if the reset fails</td><td>L1 and L2 support</td></tr>
-                    <tr><th scope="row">Plan assignment</th><td>Assigns plans through one checked action</td><td>L1 and L2 support</td></tr>
-                    <tr><th scope="row">Bulk record remediation</th><td>Finds and cleans up bad records safely, in bulk</td><td>Support team</td></tr>
-                    <tr><th scope="row">Batch activation (C#)</th><td>Runs activations in bulk</td><td>Support team</td></tr>
-                    <tr><th scope="row">Dashboards and Slack alerts</th><td>Watch car makers' consumer services in Datadog and raise alerts in Slack</td><td>Support and on-call engineers</td></tr>
-                    <tr><th scope="row">Log analysis tool</th><td>Scans Datadog logs and surfaces error patterns during incidents</td><td>Incident responders</td></tr>
-                    <tr><th scope="row">Support chatbot</th><td>Answers questions from internal documentation (RAG)</td><td>Support engineers</td></tr>
-                  </tbody>
-                </table>
-              </dd>
-            </div>
-          </dl>
+          </div>
+          <div class="table-wrap">
+            <table class="tools">
+              <caption class="sr-only">Tools I built at Cubic3, what each does and who it helps</caption>
+              <thead>
+                <tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Who it helps</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Queued-device diagnostics</th><td>Shows why a device is stuck, in one guided check</td><td>L1 and L2 support</td></tr>
+                <tr><th scope="row">SIM status reset</th><td>Resets a SIM's status and escalates automatically if the reset fails</td><td>L1 and L2 support</td></tr>
+                <tr><th scope="row">Plan assignment</th><td>Assigns plans through one checked action</td><td>L1 and L2 support</td></tr>
+                <tr><th scope="row">Bulk record remediation</th><td>Finds and cleans up bad records safely, in bulk</td><td>Support team</td></tr>
+                <tr><th scope="row">Batch activation (C#)</th><td>Runs activations in bulk</td><td>Support team</td></tr>
+                <tr><th scope="row">Dashboards and Slack alerts</th><td>Watch consumer services in Datadog and raise alerts in Slack</td><td>Support and on-call engineers</td></tr>
+                <tr><th scope="row">Log analysis tool</th><td>Scans Datadog logs and surfaces error patterns during incidents</td><td>Incident responders</td></tr>
+                <tr><th scope="row">Support chatbot</th><td>Answers questions from internal documentation (RAG)</td><td>Support engineers</td></tr>
+              </tbody>
+            </table>
+          </div>
         </article>
 
-        <article class="case">
-          <header class="case-head">
-            <h3>Electricity token delivery</h3>
-            <p class="case-meta">Stanbic Bank, Kampala</p>
+        <article class="panel project">
+          <header class="project-head">
+            <div>
+              <h3>Electricity token delivery</h3>
+              <p class="project-sub">Stanbic Bank, Kampala</p>
+            </div>
           </header>
-          <dl class="report">
-            <div>
-              <dt>Problem</dt>
-              <dd>Customers who paid for prepaid electricity through the bank needed their token once the payment went
-                through.</dd>
+          <div class="project-body">
+            <div class="pb">
+              <h4>Problem</h4>
+              <p>Customers who paid for prepaid electricity through the bank needed their token once the payment went
+                through.</p>
             </div>
-            <div>
-              <dt>What I did</dt>
-              <dd>I built a token notification service that delivers the electricity token automatically after a
-                successful payment.</dd>
+            <div class="pb">
+              <h4>What I did</h4>
+              <p>I built a token notification service that delivers the electricity token automatically after a
+                successful payment.</p>
             </div>
-          </dl>
+          </div>
         </article>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. Experience -->
-    <section class="block" id="experience" aria-labelledby="exp-title">
-      <div class="wrap">
-        <h2 id="exp-title"><span class="num">3</span> Experience</h2>
-
-        <h3 class="group">Software platforms, Dublin</h3>
-        <ol class="jobs">
-          <li class="job">
-            <p class="dates"><time datetime="2024-11">Nov 2024</time> to present</p>
-            <div>
-              <h4>L3 Support Engineer, <span>Cubic3</span></h4>
+      <!-- Experience -->
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <h2 id="exp-title">Experience</h2>
+        <div class="panel">
+          <h3 class="group">Software platforms, Dublin</h3>
+          <ol class="timeline">
+            <li class="job">
+              <div class="job-top">
+                <h4>L3 Support Engineer</h4>
+                <p class="when"><time datetime="2024-11">Nov 2024</time> to present</p>
+              </div>
+              <p class="org">Cubic3</p>
               <ul>
                 <li>L3 escalation point for a connected-car eSIM platform used by global car makers and mobile
                   operators. I'm on the production incident rota and own incidents when I'm on duty.</li>
@@ -191,27 +200,29 @@
                   Relic, and work with engineering and product to turn recurring incidents into permanent fixes.</li>
                 <li>I chair the Change Advisory Board, reviewing the risk of changes before they are released.</li>
               </ul>
-            </div>
-          </li>
-          <li class="job">
-            <p class="dates"><time datetime="2024-04">Apr 2024</time> to <time datetime="2024-08">Aug 2024</time></p>
-            <div>
-              <h4>Technical Support Engineer, <span>Workhuman</span></h4>
+            </li>
+            <li class="job">
+              <div class="job-top">
+                <h4>Technical Support Engineer</h4>
+                <p class="when"><time datetime="2024-04">Apr 2024</time> to <time datetime="2024-08">Aug 2024</time></p>
+              </div>
+              <p class="org">Workhuman</p>
               <ul>
                 <li>Resolved most of the customer tickets logged in Jira for an enterprise SaaS platform, debugging with
                   SQL and Java.</li>
                 <li>Diagnosed application errors from Splunk logs and kept the Confluence onboarding documentation up to date.</li>
               </ul>
-            </div>
-          </li>
-        </ol>
+            </li>
+          </ol>
 
-        <h3 class="group">Banking and payments, Kampala</h3>
-        <ol class="jobs">
-          <li class="job">
-            <p class="dates"><time datetime="2021-03">Mar 2021</time> to <time datetime="2023-03">Mar 2023</time></p>
-            <div>
-              <h4>Technical Support Engineer / Software Developer, <span>Stanbic Bank</span></h4>
+          <h3 class="group">Banking and payments, Kampala</h3>
+          <ol class="timeline">
+            <li class="job">
+              <div class="job-top">
+                <h4>Technical Support Engineer / Software Developer</h4>
+                <p class="when"><time datetime="2021-03">Mar 2021</time> to <time datetime="2023-03">Mar 2023</time></p>
+              </div>
+              <p class="org">Stanbic Bank</p>
               <ul>
                 <li>Supported internet banking, USSD and mobile banking in production, watching logs, server metrics and
                   transaction flows.</li>
@@ -221,12 +232,13 @@
                   monitoring, a POS workflow tracking system (ASP.NET, SQL Server, Entity Framework) and an electricity
                   token delivery service.</li>
               </ul>
-            </div>
-          </li>
-          <li class="job">
-            <p class="dates"><time datetime="2017-03">Mar 2017</time> to <time datetime="2021-03">Mar 2021</time></p>
-            <div>
-              <h4>Application Support Engineer / Developer, <span>Tropical Bank</span></h4>
+            </li>
+            <li class="job">
+              <div class="job-top">
+                <h4>Application Support Engineer / Developer</h4>
+                <p class="when"><time datetime="2017-03">Mar 2017</time> to <time datetime="2021-03">Mar 2021</time></p>
+              </div>
+              <p class="org">Tropical Bank</p>
               <ul>
                 <li>Supported core banking, ATMs and third-party payment integrations, including CTS, Agent Banking and
                   SchoolPay, with SQL maintenance, batch processing and reconciliation.</li>
@@ -234,71 +246,93 @@
                   migration routines.</li>
                 <li>Built a CIB data validation tool in C# and SQL to make regulatory reporting more accurate.</li>
               </ul>
-            </div>
-          </li>
-          <li class="job">
-            <p class="dates"><time datetime="2013-03">Mar 2013</time> to <time datetime="2017-02">Feb 2017</time></p>
-            <div>
-              <h4>Junior Software Engineer, <span>Crystal Clear Software</span></h4>
+            </li>
+            <li class="job">
+              <div class="job-top">
+                <h4>Junior Software Engineer</h4>
+                <p class="when"><time datetime="2013-03">Mar 2013</time> to <time datetime="2017-02">Feb 2017</time></p>
+              </div>
+              <p class="org">Crystal Clear Software</p>
               <p>Developed and maintained the Loan Performer financial system (C#, Visual FoxPro, SQL Server), fixed
                 customer-reported defects and moved legacy reports from FoxPro to ASP.NET.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 5. Skills -->
-    <section class="block" id="skills" aria-labelledby="skills-title">
-      <div class="wrap split">
-        <h2 id="skills-title"><span class="num">4</span> Skills</h2>
-        <dl class="skills">
-          <div><dt>APIs and data</dt><dd>REST APIs, Postman, SQL Server, PostgreSQL, Azure Cosmos DB, KQL</dd></div>
-          <div><dt>Logs and monitoring</dt><dd>Datadog, Splunk, New Relic, Azure Log Analytics</dd></div>
-          <div><dt>Programming</dt><dd>C# and .NET, Python, JavaScript and TypeScript, Java, Angular</dd></div>
-          <div><dt>Platforms and tools</dt><dd>Azure, Docker, ToolJet</dd></div>
-          <div><dt>Practice</dt><dd>Incident management, change management (ITIL 4)</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- 6. Education and certifications -->
-    <section class="block" id="education" aria-labelledby="edu-title">
-      <div class="wrap split">
-        <h2 id="edu-title"><span class="num">5</span> Education and certifications</h2>
-        <div class="edu">
-          <ul>
-            <li><strong>MSc Computer Science</strong>, Makerere University</li>
-            <li><strong>Higher Diploma in Computer Science</strong>, National College of Ireland</li>
-            <li><strong>BSc Information Technology</strong>, Makerere University</li>
-          </ul>
-          <ul>
-            <li><strong>Microsoft Certified: Azure Administrator Associate</strong> (AZ-104)</li>
-            <li><strong>ITIL 4 Foundation</strong>, AXELOS / PeopleCert</li>
-          </ul>
+            </li>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. Contact -->
-    <section class="block contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap split">
-        <h2 id="contact-title"><span class="num">6</span> Contact</h2>
-        <div>
-          <p class="contact-line">Email me at <a href="mailto:mutebir2@gmail.com">mutebir2@gmail.com</a></p>
+      <!-- Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div class="panel">
+          <dl class="skills">
+            <div><dt>APIs and data</dt><dd>REST APIs, Postman, SQL Server, PostgreSQL, Azure Cosmos DB, KQL</dd></div>
+            <div><dt>Logs and monitoring</dt><dd>Datadog, Splunk, New Relic, Azure Log Analytics</dd></div>
+            <div><dt>Programming</dt><dd>C# and .NET, Python, JavaScript and TypeScript, Java, Angular</dd></div>
+            <div><dt>Platforms and tools</dt><dd>Azure, Docker, ToolJet</dd></div>
+            <div><dt>Practice</dt><dd>Incident management, change management (ITIL 4)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section" id="education" aria-labelledby="edu-title">
+        <h2 id="edu-title">Education and certifications</h2>
+        <div class="panel edu">
+          <div>
+            <h3>Education</h3>
+            <ul>
+              <li><strong>MSc Computer Science</strong><span>Makerere University</span></li>
+              <li><strong>Higher Diploma in Computer Science</strong><span>National College of Ireland</span></li>
+              <li><strong>BSc Information Technology</strong><span>Makerere University</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <ul>
+              <li><strong>Microsoft Certified: Azure Administrator Associate</strong><span>AZ-104</span></li>
+              <li><strong>ITIL 4 Foundation</strong><span>AXELOS / PeopleCert</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="panel contact">
+          <p class="contact-line">The best way to reach me is by email at
+            <a href="mailto:mutebir2@gmail.com">mutebir2@gmail.com</a>.</p>
           <p>Dublin, full right to work in Ireland.</p>
-          <p class="links">
-            <a href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/mutebir2" rel="noopener">GitHub</a>
-          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:mutebir2@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/stuartmukasa" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/mutebir2" rel="noopener">GitHub</a>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-foot">
-    <div class="wrap">Stuart Mukasa, <span id="year">2026</span></div>
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+      <footer class="site-foot">Stuart Mukasa, <span id="year">2026</span></footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Highlight the section in view in the sidebar navigation
+    (function () {
+      var links = document.querySelectorAll('.side-nav a');
+      if (!('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            var a = map[e.target.id]; if (a) a.setAttribute('aria-current', 'true');
+          }
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) obs.observe(s); });
+    })();
+  </script>
 </body>
 </html>
